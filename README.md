@@ -2,7 +2,7 @@
 
 <img src="./icon128.png" alt="Logo de YouTube Clean" width="128" height="128">
 
-Extensión para navegadores basada en Manifest V3 que reduce distracciones, elimina elementos innecesarios y añade ajustes prácticos a YouTube.
+Extensión para navegadores basada en Manifest V2 que reduce distracciones, elimina elementos innecesarios y añade ajustes prácticos a YouTube.
 
 ## Características
 
