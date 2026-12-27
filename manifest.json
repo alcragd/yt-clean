@@ -16,7 +16,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["shorts-redirect.js"],
+      "js": ["modulos/shorts-redirect.js"],
       "run_at": "document_start"
     },
     {
