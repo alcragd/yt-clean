@@ -45,6 +45,11 @@
       ],
       "world": "MAIN",
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["modulos/shorts-redirect.js"],
+      "run_at": "document_start"
     }
   ],
   "icons": {

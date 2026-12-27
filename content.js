@@ -17,11 +17,6 @@
     }
   }
 
-  function redirigirShort() {
-    const m = location.pathname.match(/^\/shorts\/([\w-]{11})/);
-    if (m) location.replace(`https://www.youtube.com/watch?v=${m[1]}`);
-  }
-
   function limpiarURL() {
     try {
       const limpia = limpiarTextoURL(location.href);
@@ -72,7 +67,6 @@
   }
 
   function ejecutar() {
-    redirigirShort();
     limpiarURL();
     setTimeout(desactivarAutoplay, 800);
   }

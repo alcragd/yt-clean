@@ -35,3 +35,30 @@
     }
   });
 })();
+
+// Ocultar "Iluminación cinematográfica" (Ambient mode) del menú del reproductor
+(() => {
+  const OCULTAR = /iluminaci[oó]n cinematogr[aá]fica|ambient mode/i;
+
+  function limpiarMenuReproductor() {
+    document.querySelectorAll('.ytp-settings-menu .ytp-menuitem').forEach((item) => {
+      const label = item.querySelector('.ytp-menuitem-label');
+      if (label && OCULTAR.test(label.textContent)) {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Se ejecuta al hacer clic en el engranaje del reproductor
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('.ytp-settings-button')) {
+      setTimeout(limpiarMenuReproductor, 0);
+    }
+  }, true);
+
+  // Y también si el menú ya estaba abierto o se actualiza
+  new MutationObserver(limpiarMenuReproductor).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
