@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Clean",
+  "version": "2.0.0",
+  "description": "YouTube limpio, rápido y sin distracciones: sin Shorts ni IA, miniaturas y títulos originales, canales en Vídeos, audio original, enlaces sin rastreo y captura de fotograma.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-clean@coyol.dev",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["miniaturas-originales.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "content.js",
+        "modulos/captura.js",
+        "modulos/menus.js",
+        "modulos/titulos.js",
+        "modulos/miniatura-respaldo.js",
+        "youtube.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "modulos/canales.js",
+        "reproductor.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["storage"]
+}
