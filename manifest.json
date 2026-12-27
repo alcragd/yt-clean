@@ -16,46 +16,46 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["modulos/shorts-redirect.js"],
+      "js": ["src/content/shorts-redirect.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["https://www.youtube.com/*"],
-      "css": ["styles.css"],
+      "css": ["src/styles.css"],
       "run_at": "document_start"
     },
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["miniaturas-originales.js"],
+      "js": ["src/page/miniaturas-originales.js"],
       "world": "MAIN",
       "run_at": "document_start"
     },
     {
       "matches": ["https://www.youtube.com/*"],
       "js": [
-        "content.js",
-        "modulos/captura.js",
-        "modulos/menus.js",
-        "modulos/titulos.js",
-        "modulos/miniatura-respaldo.js",
-        "youtube.js"
+        "src/content/content.js",
+        "src/content/captura.js",
+        "src/content/menus.js",
+        "src/content/titulos.js",
+        "src/content/miniatura-respaldo.js",
+        "src/content/youtube.js"
       ],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://www.youtube.com/*"],
       "js": [
-        "modulos/canales.js",
-        "reproductor.js"
+        "src/page/canales.js",
+        "src/page/reproductor.js"
       ],
       "world": "MAIN",
       "run_at": "document_idle"
     }
   ],
   "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "permissions": [
     "storage",
