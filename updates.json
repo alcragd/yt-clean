@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "youtube-clean@coyol.dev": {
+      "updates": [
+        {
+          "version": "2.0.0",
+          "update_link": "https://github.com/alcragd/yt-clean/releases/download/v2.0.0/youtube-clean-2.0.0.xpi"
+        }
+      ]
+    }
+  }
+}
