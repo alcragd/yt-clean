@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Clean",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "YouTube limpio, rápido y sin distracciones: sin Shorts ni IA, miniaturas y títulos originales, canales en Vídeos, audio original, enlaces sin rastreo y captura de fotograma.",
   "browser_specific_settings": {
     "gecko": {
