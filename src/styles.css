@@ -387,3 +387,22 @@ yt-chip-cloud-chip-renderer:has(yt-formatted-string[title*="Ask"]),
 ytd-item-section-renderer:has(ytd-ai-summary-renderer) {
   display: none !important;
 }
+
+ytd-watch-metadata dislike-button-view-model button:has(#yt-clean-dislike-count) {
+  width: auto !important;
+  min-width: 56px;
+  padding-right: 14px !important;
+  gap: 6px;
+}
+
+#yt-clean-dislike-count {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.ytp-variable-speed-panel-premium-upsell-icon {
+  display: none !important;
+}

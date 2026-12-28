@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "YouTube Clean",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "YouTube limpio, rápido y sin distracciones: sin Shorts ni IA, miniaturas y títulos originales, canales en Vídeos, audio original, enlaces sin rastreo y captura de fotograma.",
   "browser_specific_settings": {
     "gecko": {
@@ -38,6 +38,7 @@
         "src/content/menus.js",
         "src/content/titulos.js",
         "src/content/miniatura-respaldo.js",
+        "src/content/dislikes.js",
         "src/content/youtube.js"
       ],
       "run_at": "document_idle"
@@ -59,6 +60,7 @@
   },
   "permissions": [
     "storage",
-    "https://www.youtube.com/*"
+    "https://www.youtube.com/*",
+    "https://returnyoutubedislikeapi.com/*"
   ]
 }

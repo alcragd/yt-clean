@@ -2,7 +2,7 @@
 
 <img src="./icons/icon128.png" alt="Logo de YouTube Clean" width="128" height="128">
 
-Extensión para Gecko basada en Manifest V2 que reduce distracciones, elimina elementos innecesarios y añade ajustes prácticos a YouTube.
+Extensión ligera para **Gecko (Manifest V2)** y **Chromium (Manifest V3)** que reduce distracciones, elimina elementos innecesarios y añade ajustes prácticos a YouTube.
 
 ## Características
 
@@ -19,66 +19,75 @@ Extensión para Gecko basada en Manifest V2 que reduce distracciones, elimina el
 ### Reproducción
 
 - Desactiva el volumen estable y la mejora de voz.
-- Intenta seleccionar hasta 1080p según las resoluciones disponibles.
+- Intenta seleccionar hasta **1080p** según las resoluciones disponibles.
 - Desactiva los subtítulos al abrir un vídeo.
 - Selecciona la pista de audio marcada como original cuando está disponible.
 - Desactiva la reproducción automática.
-- Permite alternar entre 1x y 2x con la tecla `X`.
-- Muestra la hora aproximada de finalización junto al indicador de duración.
+- **Velocidad desbloqueada hasta `3x`:**
+  - Alterna entre `1x → 2x → 3x → 1x` con la tecla `X`.
+  - Chip `3.0` habilitado en el menú nativo sin el icono ni el aviso de Premium.
+  - Barra deslizante desbloqueada de `0.25x` a `3.00x` con aplicación fluida al soltar.
+  - Botones `-` / `+` y menú principal (`Velocidad de reproducción → 3 >`) sincronizados.
+- Muestra la hora aproximada de finalización (`· Fin HH:MM`) junto al indicador de duración, ajustada también para velocidades superiores a `2x`.
 - Filtra las opciones menos relevantes de los menús de pista de audio y subtítulos.
 
-### Contenido original
+### Dislikes y contenido original
 
+- **Conteo de dislikes:** muestra el número de "No me gusta" junto al botón nativo usando la API de [Return YouTube Dislike](https://returnyoutubedislike.com/), con caché local de 6 horas y tooltip con la cifra exacta.
 - Sustituye las miniaturas traducidas o variantes de prueba por las miniaturas originales.
 - Reemplaza los rellenos de miniatura inexistentes por `hqdefault`.
 - Solicita los títulos originales mediante el servicio oEmbed de YouTube y guarda una caché local.
-- Abre directamente la pestaña Vídeos al entrar en la raíz de un canal.
+- Abre directamente la pestaña **Vídeos** al entrar en la raíz de un canal.
 
 ### Enlaces y privacidad
 
 - Redirige enlaces `/shorts/ID` a `/watch?v=ID`.
 - Elimina parámetros de rastreo de la dirección actual y de los enlaces compartidos.
-- Limpia enlaces al copiar texto o al usar el botón Copiar del cuadro Compartir.
-- No recopila datos ni envía telemetría. La consulta de títulos usa oEmbed de YouTube.
+- Limpia enlaces al copiar texto o al usar el botón **Copiar** del cuadro **Compartir**.
+- No recopila datos personales ni envía telemetría. Las consultas externas se limitan a oEmbed de YouTube (títulos originales) y Return YouTube Dislike (conteo de dislikes).
 
 ### Captura de fotogramas
 
 - Añade un botón de cámara a los controles del reproductor.
 - Un clic copia el fotograma actual en PNG al portapapeles.
-- Mayús + clic intenta guardarlo como archivo en Descargas.
-- Si el navegador ofrece `showSaveFilePicker`, permite elegir una ubicación y el nombre del archivo.
+- **Mayús + clic** intenta guardarlo como archivo en Descargas.
+- Si el navegador ofrece `showSaveFilePicker`, permite elegir la ubicación y el nombre del archivo.
 
 ## Atajos
 
 | Acción | Control |
 | --- | --- |
-| Alternar velocidad entre 1x y 2x | `X` |
+| Alternar velocidad (`1x → 2x → 3x → 1x`) | `X` |
 | Copiar fotograma | Clic en el botón de cámara |
 | Guardar fotograma | Mayús + clic en el botón de cámara |
 
 ## Instalación
 
-### Firefox
+### Firefox / Zen Browser (Gecko — MV2)
 
 Requiere Firefox 128 o una versión posterior. Zen Browser está probado con la misma configuración.
 
-1. Abre `about:debugging#/runtime/this-firefox`.
-2. Selecciona **Cargar complemento temporal**.
-3. Selecciona el archivo `manifest.json` de la carpeta del proyecto.
+- **Desde Releases:** descarga el archivo `.xpi` firmado desde la sección **Releases** y ábrelo con Firefox o Zen Browser.
+- **Modo temporal (desarrollo):**
+  1. Abre `about:debugging#/runtime/this-firefox`.
+  2. Selecciona **Cargar complemento temporal**.
+  3. Elige el archivo `manifest.json` de la carpeta del proyecto.
 
-Para instalar una versión publicada, descarga el archivo XPI de Firefox desde la sección Releases y ábrelo con Firefox.
+### Chrome / Brave / Edge (Chromium — MV3)
+
+1. Descarga o compila la carpeta/ZIP para Chromium usando `manifest.chrome.json`.
+2. Abre `chrome://extensions` (o el equivalente de tu navegador).
+3. Activa el **Modo de desarrollador**.
+4. Selecciona **Cargar descomprimida** y elige la carpeta generada para Chromium.
 
 ## Compatibilidad
 
-YouTube Clean está probado en Firefox y en Zen Browser. En teoría, también puede funcionar en otros navegadores basados en Gecko compatibles con Manifest V2 y con la configuración `strict_min_version` (Firefox 128 o posterior).
-
-Chrome, Edge y otros navegadores basados en Chromium no son compatibles actualmente.
-
-Las releases incluyen el XPI empaquetado para Firefox. El ZIP para navegadores Chromium está previsto próximamente.
+- **Gecko (Manifest V2):** probado en **Firefox** y **Zen Browser** (compatible con Firefox 128 o posterior según `strict_min_version`).
+- **Chromium (Manifest V3):** compatible mediante `manifest.chrome.json` en navegadores basados en Chromium (Chrome, Brave, Edge, etc.).
 
 ## Desarrollo
 
-La estructura principal es:
+La estructura principal del proyecto es:
 
 ```text
 manifest.json
@@ -95,6 +104,7 @@ src/
     captura.js
     menus.js
     titulos.js
+    dislikes.js
     miniatura-respaldo.js
     youtube.js
   page/
@@ -102,21 +112,3 @@ src/
     canales.js
     reproductor.js
 updates.json
-```
-
-Los scripts se ejecutan en YouTube con diferentes mundos de ejecución:
-
-- CSS y scripts aislados corrigen la interfaz y enlazan las funciones modulares.
-- Scripts en el mundo `MAIN` acceden a datos internos del reproductor y de los canales.
-
-## Permisos
-
-La versión de Firefox solicita `storage` para guardar la caché local de títulos originales y acceso a `https://www.youtube.com/*` para ejecutar sus funciones en YouTube.
-
-No solicita permisos de historial ni de pestañas, y no recopila datos personales.
-
-## Actualización
-
-Firefox puede consultar `updates.json` para detectar nuevas versiones.
-
-YouTube puede modificar sus elementos internos sin previo aviso. Parte de la funcionalidad depende de selectores DOM actuales y APIs internas del reproductor.
