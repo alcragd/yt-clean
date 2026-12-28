@@ -112,3 +112,26 @@ src/
     canales.js
     reproductor.js
 updates.json
+```
+
+Los scripts se ejecutan en YouTube con diferentes mundos de ejecución:
+
+- CSS y scripts aislados (src/content/) corrigen la interfaz, consultan metadatos y enlazan las funciones modulares.
+
+- Scripts en el mundo MAIN (src/page/) acceden a datos internos del reproductor y de los canales.
+
+# Permisos
+
+- storage: guarda la caché local de títulos originales y conteos de dislikes.
+
+- https://www.youtube.com/*: ejecuta las funciones de limpieza y mejora en YouTube.
+
+- https://returnyoutubedislikeapi.com/*: obtiene el conteo de dislikes.
+
+No solicita permisos de historial ni de pestañas, y no recopila datos personales.
+
+# Actualización
+
+Firefox y Zen Browser pueden consultar updates.json para detectar nuevas versiones automáticamente.
+
+YouTube puede modificar sus elementos internos sin previo aviso. Parte de la funcionalidad depende de selectores DOM actuales y APIs internas del reproductor.
